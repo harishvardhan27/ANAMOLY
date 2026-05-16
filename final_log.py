@@ -262,12 +262,7 @@ def build_map(pos_df, gps_df, last_mission, anomalies, output_html):
     cell_summary = build_grid_heatmap(m, last_mission, anomalies)
 
     # Legend
-    anomaly_legend = "".join(
-        f'<span style="color:#FF8C00;">●</span>&nbsp; Anomaly ({a.get("severity","?")})<br>'
-        for a in anomalies
-    ) if anomalies else '<span style="color:#aaa;">No anomalies detected</span><br>'
-
-    legend_html = f"""
+    legend_html = """
 <div style="position:fixed;bottom:40px;left:40px;z-index:9999;
 background-color:rgba(20,30,50,0.92);color:white;padding:14px 18px;border-radius:8px;
 font-family:Arial,sans-serif;font-size:13px;border:1px solid rgba(255,255,255,0.2);
@@ -279,30 +274,9 @@ box-shadow:0 2px 12px rgba(0,0,0,0.5);min-width:200px;">
 <b style="font-size:13px;">🟥 2×2 Grid Heatmap</b><br><br>
 <span style="background:#FFE000;padding:0 6px;">&nbsp;</span>&nbsp; Low anomalies<br>
 <span style="background:#FF8C00;padding:0 6px;">&nbsp;</span>&nbsp; Medium anomalies<br>
-<span style="background:#FF3333;padding:0 6px;">&nbsp;</span>&nbsp; High anomalies<br><br>
-<b style="font-size:13px;">🌾 Anomaly Legend</b><br><br>
-{anomaly_legend}
+<span style="background:#FF3333;padding:0 6px;">&nbsp;</span>&nbsp; High anomalies<br>
 </div>"""
     m.get_root().html.add_child(folium.Element(legend_html))
-
-    # Flight stats
-    flight_duration = (pos_df.ts.iloc[-1] - pos_df.ts.iloc[0]).total_seconds()
-    stats_html = f"""
-<div style="position:fixed;top:20px;right:20px;z-index:9999;
-background-color:rgba(20,30,50,0.92);color:white;padding:14px 18px;border-radius:8px;
-font-family:Arial,sans-serif;font-size:13px;border:1px solid rgba(255,255,255,0.2);
-box-shadow:0 2px 12px rgba(0,0,0,0.5);min-width:210px;">
-<b style="font-size:14px;">✈️ Flight Summary</b><br><br>
-<b>Duration:</b> {int(flight_duration//60)}m {int(flight_duration%60)}s<br>
-<b>Start:</b> {start_ts} &nbsp; <b>End:</b> {end_ts}<br><br>
-<b>POS points:</b> {len(pos_df)}<br>
-<b>GPS fixes:</b> {len(gps_df)}<br>
-<b>Mission WPs:</b> {len(last_mission)}<br>
-<b>Anomalies:</b> {len(anomalies)}<br><br>
-<b>Alt (mean/max):</b> {pos_df.alt.mean():.1f} / {pos_df.alt.max():.1f} m<br>
-<b>Home:</b> {home_lat:.7f}, {home_lng:.7f}<br>
-</div>"""
-    m.get_root().html.add_child(folium.Element(stats_html))
 
     MeasureControl(primary_length_unit="meters", primary_area_unit="sqmeters").add_to(m)
     MousePosition(position="bottomright", separator=" | Lng: ", prefix="Lat: ", num_digits=7).add_to(m)

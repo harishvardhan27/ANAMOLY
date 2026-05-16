@@ -83,14 +83,8 @@ export default function App() {
           {stats && (
             <div className="card stats-card">
               <h2>Flight Summary</h2>
-              <div className="stat-row"><span>Duration</span><b>{Math.floor(stats.flight_duration/60)}m {stats.flight_duration%60}s</b></div>
-              <div className="stat-row"><span>FPS</span><b>{stats.fps ?? "—"}</b></div>
               <div className="stat-row"><span>Frames extracted</span><b>{stats.frames_extracted ?? "—"}</b></div>
               <div className="stat-row"><span>Frames processed</span><b>{stats.frames_processed ?? "—"}</b></div>
-              <div className="stat-row"><span>POS points</span><b>{stats.pos_points}</b></div>
-              <div className="stat-row"><span>GPS fixes</span><b>{stats.gps_fixes}</b></div>
-              <div className="stat-row"><span>Mission WPs</span><b>{stats.mission_wps}</b></div>
-              <div className="stat-row"><span>Alt mean / max</span><b>{stats.alt_mean} / {stats.alt_max} m</b></div>
 
               <div className="divider" />
 
